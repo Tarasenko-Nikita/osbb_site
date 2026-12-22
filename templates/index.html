@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="uk">
+    <head>
+        <meta charset="utf-8" />
+        <title>OSBB</title>
+        <link rel="stylesheet" href="/static/styles.css" />
+    </head>
+	<header>
+		<div class = "user-info">
+			<p id = "greetings">Вітаю, ...</p>
+			<p id = "adress">адреса: ...</p>
+			<p id = "role">роль</p>
+		</div>
+	</header>
+	<div class="main-content">
+		<aside class="sidebar">
+			<button id = "about-btn" onclick="window.location.href='about.html'">Про сайт</button>
+			<button id = "transactions-btn">Історія Транзакцій</button>
+			<button id = "osbb-btn">ОСББ</button>
+			<button id = "logout-btn">Вихід</button>
+		</aside>
+		<body>
+			<div class="container" id = "first_container">
+				<p id = "osbb-name"></p>
+				<p id = "current-balance"></p>
+				<table id="table">
+					<tr>
+					</tr>
+				</table>
+				<button id = "pay-btn">Сплатити</button>
+			</div>
+			<div class="container" id = "second_container" hidden>
+				<details id = "choice-table-btn">
+				  <summary>Параметри</summary>
+					<label>
+					  <select id="section">
+						<option></option>
+					  </select>
+					</label>
+				</details>
+				<p id = "osbb-name">....</p>
+				<table id="table">
+					<tr>
+					</tr>
+				</table>
+				<button id = "add-btn">+</button>
+				<button id = "delete-btn">x</button>
+				<button id = "change-btn">@</button>
+			</div>
+			<div id="addModal" hidden>
+				<h3>Новий запис</h3>
+				<div id="add-container"></div>
+				<br>
+				<button id="saveRowBtn">Додати запис</button>
+			</div>
+			<script src="/static/script.js"></script>
+		</body>
+	</div>
+</html>

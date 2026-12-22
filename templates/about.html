@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="uk">
+    <head>
+        <meta charset="utf-8" />
+        <title>OSBB</title>
+        <link rel="stylesheet" href="/static/styles.css" />
+    </head>
+	<header>
+		<button id="btn-login" onclick="window.location.href='login.html'">Вхід</button>
+		<button id="btn-registration" onclick="window.location.href='registration.html'">Реєстрація</button>
+		<button id="btn-cabinet" onclick="window.location.href='index.html'" hidden>Кабінет</button>
+	</header>
+    <body>
+		<div class = "hero">
+			<img src="/static/images/apartments.png" alt="amartments" id = "image-apartments">
+			<h1 id = "title">Ваше ОСББ</h1>
+			<!--<p id = "description" >Цей сайт призначений для того, щоб зробити управління вашим ОСББ ефективнішим!</p>-->
+		</div>
+		<p id = "description" >Цей сайт призначений для того, щоб зробити управління вашим ОСББ ефективнішим! Напряму взаємодійте зі спеціально розробленою базою даних. Отримайте зручний інтерфейс для роботи, повну безпеку даних та широкий функціонал! </p>
+        <script src="/static/script.js"></script>
+		<script>
+		  if (localStorage.getItem("currentUser")) {
+			const cabinetBtn = document.getElementById("btn-cabinet");
+			if (cabinetBtn) cabinetBtn.hidden = false;
+		  }
+		</script>
+    </body>
+	<footer>
+		<p id = "footer-text">Дякуюємо, що обираєте нас!</p>
+	</footer>
+</html>
