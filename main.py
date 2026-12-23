@@ -916,7 +916,7 @@ def register_owner(data: RegisterRequest):
             phone=data.phone,
             email=data.email,
             password=hashed_password,
-            role=data.role or "user",
+            role="user",
         )
         session.add(new_owner)
         session.flush()
@@ -1094,6 +1094,7 @@ def get_editor_table_rows(
         session.close()
 
 # проведення оплати за утримання будинку та оновлення балансу
+# поточна дата транзакції виставляється завдяки тригеру
 @app.post("/pay")
 def pay_osbb(data: PayRequest):
     session = Session()
@@ -1112,7 +1113,7 @@ def pay_osbb(data: PayRequest):
             raise HTTPException(status_code=400, detail="Площу квартири не знайдено")
         area = float(apartment.area)
         amount = round(area * TARIFF, 2)
-        new_tx = FinancialTransactions(type=data.type, appointment=data.appointment, sum=amount, date=date.today(), pa_id=account.pa_id,)
+        new_tx = FinancialTransactions(type=data.type, appointment=data.appointment, sum=amount, pa_id=account.pa_id,)
         session.add(new_tx)
         current_balance = float(account.balance) if account.balance is not None else 0.0
         account.balance = round(current_balance + amount, 2)
